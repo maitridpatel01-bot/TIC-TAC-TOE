@@ -86,9 +86,22 @@ const showWinner = (winner) => {
 
     msgcontainer.classList.remove("hide");
     disableboxes();
+
+    const showTie = () => {
+
+    msg.innerText = "🤝 It's a Tie! Play Again.";
+
+    msgcontainer.classList.remove("hide");
+
+    disableboxes();
+};
+
 };
 
 const checkwinner = () => {
+
+    let winnerFound = false;
+
     for (let pattern of winningpatterns) {
 
         let pos1val = boxes[pattern[0]].innerText;
@@ -102,10 +115,38 @@ const checkwinner = () => {
             if (pos1val === pos2val &&
                 pos2val === pos3val) {
 
+                winnerFound = true;
                 showWinner(pos1val);
+                return;
             }
         }
     }
+
+    // Check for Tie
+    let filledBoxes = 0;
+
+    boxes.forEach((box) => {
+        if (box.innerText !== "") {
+            filledBoxes++;
+        }
+    });
+
+    if (filledBoxes === 9 && !winnerFound) {
+        showTie();
+    }
+};
+
+const showTie = () => {
+
+    msg.innerHTML = `
+        🤝 <br>
+        <strong>It's a Tie!</strong><br>
+        Both players played really well. 🎉<br>
+        Click <b>New Game</b> to play again.
+    `;
+
+    msgcontainer.classList.remove("hide");
+    disableboxes();
 };
 
 newbutton.addEventListener("click", resetGame);
